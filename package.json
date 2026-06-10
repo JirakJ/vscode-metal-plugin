@@ -1,0 +1,106 @@
+{
+  "name": "metal-language-support",
+  "displayName": "Apple Metal Shading Language",
+  "description": "Language support for Apple Metal Shading Language 4",
+  "version": "1.0.0",
+  "publisher": "JakubJirak",
+  "author": {
+    "name": "Jakub Jirak"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Themes"
+  ],
+  "keywords": [
+    "metal",
+    "apple",
+    "shader",
+    "graphics",
+    "gpu",
+    "compute",
+    "msl"
+  ],
+  "icon": "images/metal-icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jirakj/vscode-metal-plugin"
+  },
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:metal"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "metal",
+        "aliases": [
+          "Metal",
+          "metal",
+          "MSL",
+          "Apple Metal"
+        ],
+        "extensions": [
+          ".metal",
+          ".msl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/metal-file-light.svg",
+          "dark": "./images/metal-file-dark.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "metal",
+        "scopeName": "source.metal",
+        "path": "./syntaxes/metal.tmGrammar.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "metal",
+        "path": "./snippets/metal.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Metal Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/metal-dark.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Metal Language Support",
+      "properties": {
+        "metal.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Metal diagnostics"
+        },
+        "metal.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format Metal files on save"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {}
+}

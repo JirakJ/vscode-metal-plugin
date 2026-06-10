@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "compile",
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "source": "ts",
+        "applyTo": "closedDocuments",
+        "fileLocation": ["relative", "${workspaceRoot}"],
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "(^)\\s*\\d{1,2}:\\d{1,2}:\\d{1,2}(\\s*AM|PM)?(\\s*)\\-"
+          },
+          "endsPattern": {
+            "regexp": "^\\s*\\d{1,2}:\\d{1,2}:\\d{1,2}(\\s*AM|PM)?(\\s*)\\-\\s*Found\\s+0\\s+errors"
+          }
+        }
+      }
+    }
+  ]
+}

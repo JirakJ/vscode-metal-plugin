@@ -1,0 +1,231 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Metal",
+  "scopeName": "source.metal",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#storage-types"
+    },
+    {
+      "include": "#metal-types"
+    },
+    {
+      "include": "#metal-functions"
+    },
+    {
+      "include": "#metal-attributes"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.metal",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.metal",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "name": "meta.preprocessor.metal",
+          "match": "^\\s*#\\s*(include|import|define|undef|if|ifdef|ifndef|else|elif|endif|line|pragma|warning|error)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.metal",
+          "match": "\\b(if|else|for|while|do|switch|case|default|break|continue|return|goto|sizeof|typedef|enum|struct|union|const|volatile|static|extern|inline|auto|register)\\b"
+        },
+        {
+          "name": "keyword.metal.function",
+          "match": "\\b(kernel|vertex|fragment)\\b"
+        },
+        {
+          "name": "keyword.metal.address-space",
+          "match": "\\b(device|constant|thread|threadgroup|ray_data)\\b"
+        },
+        {
+          "name": "keyword.metal.access",
+          "match": "\\b(read|write|read_write|sample)\\b"
+        }
+      ]
+    },
+    "storage-types": {
+      "patterns": [
+        {
+          "name": "storage.type.metal",
+          "match": "\\b(void|bool|char|short|int|long|float|double|signed|unsigned)\\b"
+        }
+      ]
+    },
+    "metal-types": {
+      "patterns": [
+        {
+          "name": "support.type.metal.scalar",
+          "match": "\\b(half|float|double|int8|int16|int32|int64|uint8|uint16|uint32|uint64|bool)\\b"
+        },
+        {
+          "name": "support.type.metal.vector",
+          "match": "\\b(half[2-4]|float[2-4]|double[2-4]|int[2-4]|uint[2-4]|bool[2-4]|char[2-4]|uchar[2-4]|short[2-4]|ushort[2-4])\\b"
+        },
+        {
+          "name": "support.type.metal.matrix",
+          "match": "\\b(half[2-4]x[2-4]|float[2-4]x[2-4]|double[2-4]x[2-4])\\b"
+        },
+        {
+          "name": "support.type.metal.texture",
+          "match": "\\b(texture1d|texture1d_array|texture2d|texture2d_array|texture2d_ms|texture2d_ms_array|texture3d|texturecube|texturecube_array|depth2d|depth2d_array|depth2d_ms|depth2d_ms_array|depthcube|depthcube_array)\\b"
+        },
+        {
+          "name": "support.type.metal.sampler",
+          "match": "\\b(sampler|sampler_state)\\b"
+        },
+        {
+          "name": "support.type.metal.buffer",
+          "match": "\\b(device|constant|thread|threadgroup|ray_data)\\s+\\w+\\s*\\*"
+        }
+      ]
+    },
+    "metal-functions": {
+      "patterns": [
+        {
+          "name": "support.function.metal.math",
+          "match": "\\b(abs|acos|acosh|asin|asinh|atan|atan2|atanh|ceil|clamp|cos|cosh|cross|degrees|distance|dot|exp|exp2|fabs|floor|fma|fmax|fmin|fmod|fract|length|log|log2|max|min|mix|normalize|pow|radians|round|rsqrt|saturate|sign|sin|sinh|smoothstep|sqrt|step|tan|tanh|trunc)\\b"
+        },
+        {
+          "name": "support.function.metal.geometric",
+          "match": "\\b(cross|distance|dot|faceforward|length|normalize|reflect|refract)\\b"
+        },
+        {
+          "name": "support.function.metal.texture",
+          "match": "\\b(sample|read|write|get_width|get_height|get_depth|get_array_size|get_num_mip_levels|get_num_samples)\\b"
+        },
+        {
+          "name": "support.function.metal.thread",
+          "match": "\\b(thread_position_in_grid|thread_position_in_threadgroup|threadgroup_position_in_grid|threads_per_threadgroup|threadgroups_per_grid|thread_index_in_threadgroup|thread_execution_width|simdgroup_size|quadgroup_size)\\b"
+        },
+        {
+          "name": "support.function.metal.atomic",
+          "match": "\\b(atomic_load|atomic_store|atomic_exchange|atomic_compare_exchange|atomic_fetch_add|atomic_fetch_sub|atomic_fetch_and|atomic_fetch_or|atomic_fetch_xor|atomic_fetch_max|atomic_fetch_min)\\b"
+        }
+      ]
+    },
+    "metal-attributes": {
+      "patterns": [
+        {
+          "name": "support.other.attribute.metal",
+          "match": "\\[\\[\\s*(vertex_id|instance_id|position|point_size|color|texture|stage_in|buffer|texture|sampler|threadgroup)\\s*(?:\\([^)]*\\))?\\s*\\]\\]"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.metal",
+          "match": "\\b(true|false|NULL|nullptr)\\b"
+        },
+        {
+          "name": "constant.numeric.metal.float",
+          "match": "\\b[0-9]*\\.[0-9]+([eE][+-]?[0-9]+)?[fFhH]?\\b"
+        },
+        {
+          "name": "constant.numeric.metal.hex",
+          "match": "\\b0[xX][0-9a-fA-F]+[uUlL]*\\b"
+        },
+        {
+          "name": "constant.numeric.metal.integer",
+          "match": "\\b[0-9]+[uUlL]*\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.metal",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.metal",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.metal",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.metal",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.metal",
+          "match": "\\b([0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?)[fFhH]?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.metal",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.comparison.metal",
+          "match": "[<>=!]+"
+        },
+        {
+          "name": "keyword.operator.logical.metal",
+          "match": "[&|!^~]+"
+        },
+        {
+          "name": "keyword.operator.assignment.metal",
+          "match": "=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<<=|>>="
+        }
+      ]
+    }
+  }
+}
